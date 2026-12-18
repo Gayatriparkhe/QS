@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <linearGradient id="vpsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091529"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#17233c"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="coinRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="coinBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="emeraldGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="560" height="320" rx="18" fill="url(#vpsBg)"/>
+
+  <!-- Ambient Halos -->
+  <circle cx="170" cy="160" r="120" fill="#10b981" fill-opacity="0.12"/>
+  <circle cx="420" cy="150" r="110" fill="#f59e0b" fill-opacity="0.14"/>
+
+  <!-- Fiber Connection Arcs -->
+  <path d="M292 108 C345 108, 360 148, 412 148" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="6 5" filter="url(#emeraldGlow)"/>
+  <path d="M292 166 C345 166, 365 166, 412 166" stroke="#10b981" stroke-width="2.5" filter="url(#emeraldGlow)"/>
+  <path d="M292 224 C345 224, 360 184, 412 184" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <!-- Server Blade Stack -->
+  <g transform="translate(56, 62)">
+    <!-- Blade 1 -->
+    <rect x="0" y="0" width="236" height="54" rx="10" fill="url(#rackGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="24" cy="27" r="6" fill="#10b981" filter="url(#emeraldGlow)"/>
+    <circle cx="44" cy="27" r="4" fill="#00e5ff"/>
+    <rect x="72" y="21" width="90" height="12" rx="4" fill="#0b1324" stroke="#334155"/>
+    <rect x="176" y="18" width="42" height="18" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.6"/>
+
+    <!-- Blade 2 -->
+    <rect x="0" y="70" width="236" height="54" rx="10" fill="url(#rackGrad)" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="24" cy="97" r="6" fill="#10b981" filter="url(#emeraldGlow)"/>
+    <circle cx="44" cy="97" r="4" fill="#fbbf24"/>
+    <rect x="72" y="91" width="90" height="12" rx="4" fill="#0b1324" stroke="#334155"/>
+    <rect x="176" y="88" width="42" height="18" rx="4" fill="#00e5ff" fill-opacity="0.18" stroke="#00e5ff" stroke-opacity="0.6"/>
+
+    <!-- Blade 3 -->
+    <rect x="0" y="140" width="236" height="54" rx="10" fill="url(#rackGrad)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="24" cy="167" r="6" fill="#10b981" filter="url(#emeraldGlow)"/>
+    <circle cx="44" cy="167" r="4" fill="#10b981"/>
+    <rect x="72" y="161" width="90" height="12" rx="4" fill="#0b1324" stroke="#334155"/>
+    <rect x="176" y="158" width="42" height="18" rx="4" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Cloud Shield + Golden Coin Stack -->
+  <g transform="translate(425, 162)">
+    <circle cx="0" cy="0" r="68" fill="#0a1628" stroke="#10b981" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#00e5ff" stroke-opacity="0.3" stroke-dasharray="5 5"/>
+    <!-- Coin 1 -->
+    <g transform="translate(14, 18)">
+      <ellipse cx="3" cy="4" rx="28" ry="28" fill="#78350f"/>
+      <circle cx="0" cy="0" r="28" fill="url(#coinRim)"/>
+      <circle cx="0" cy="0" r="23" fill="url(#coinBody)" stroke="#fef08a" stroke-width="1.4"/>
+      <text x="0" y="10" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="700" fill="#78350f">$</text>
+    </g>
+    <!-- Coin 2 -->
+    <g transform="translate(-14, -14)">
+      <ellipse cx="4" cy="5" rx="34" ry="34" fill="#78350f"/>
+      <circle cx="0" cy="0" r="34" fill="url(#coinRim)"/>
+      <circle cx="0" cy="0" r="28" fill="url(#coinBody)" stroke="#fef08a" stroke-width="1.6"/>
+      <text x="0" y="12" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700" fill="#fffbeb">$</text>
+    </g>
+  </g>
+</svg>
