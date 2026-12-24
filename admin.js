@@ -103,9 +103,9 @@
       const me = await api('/api/admin/me');
       storageMode = me.storageMode || 'local';
       loggedUserLabel.textContent = me.username;
+      await loadAllAdminData();
       loginView.hidden = true;
       dashboardView.hidden = false;
-      await loadAllAdminData();
     } catch {
       dashboardView.hidden = true;
       loginView.hidden = false;
@@ -115,27 +115,40 @@
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.hidden = true;
+    const loginBtn = document.getElementById('loginBtn');
     const username = document.getElementById('loginUsername').value.trim();
     const password = document.getElementById('loginPassword').value;
     try {
+      if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing in...';
+      }
       const res = await api('/api/admin/login', {
         method: 'POST',
         body: JSON.stringify({ username, password }),
       });
       loggedUserLabel.textContent = res.username;
       storageMode = res.storageMode || 'local';
+      await loadAllAdminData();
       loginView.hidden = true;
       dashboardView.hidden = false;
-      await loadAllAdminData();
       showToast('Signed in to Quantum Snipper CMS');
     } catch (err) {
+      dashboardView.hidden = true;
+      loginView.hidden = false;
       loginError.textContent = err.message;
       loginError.hidden = false;
+    } finally {
+      if (loginBtn) {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Sign In to Admin Panel';
+      }
     }
   });
 
   logoutBtn.addEventListener('click', async () => {
-    await api('/api/admin/logout', { method: 'POST' });
+    await api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+    loginError.hidden = true;
     dashboardView.hidden = true;
     loginView.hidden = false;
     document.getElementById('loginPassword').value = '';

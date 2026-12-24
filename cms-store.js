@@ -118,14 +118,16 @@ function verifyPassword(password, salt, expectedHashHex) {
 function buildInitialAuth() {
   const username = process.env.ADMIN_USER || 'admin';
   const password = process.env.ADMIN_PASSWORD || 'QuantumAdmin2026!';
-  const { salt, hash } = hashPassword(password);
-  // Deterministic secret on ephemeral Vercel if ADMIN_SESSION_SECRET isn't set,
-  // so login cookies stay valid across serverless cold starts.
+  // On Vercel serverless, multiple containers may cold-start without shared /tmp.
+  // Deterministic salt & sessionSecret ensure all containers verify the same cookie
+  // even before Upstash Redis is connected.
+  const seedKey = process.env.ADMIN_SESSION_SECRET || `${process.env.VERCEL_PROJECT_ID || 'quantum-snipper-cms'}:v1`;
+  const deterministicSalt = IS_VERCEL
+    ? crypto.createHmac('sha256', seedKey).update(`salt:${username}`).digest('hex').slice(0, 32)
+    : undefined;
+  const { salt, hash } = hashPassword(password, deterministicSalt);
   const fallbackSecret = IS_VERCEL
-    ? crypto
-        .createHash('sha256')
-        .update(`${process.env.VERCEL_PROJECT_ID || 'qs'}:${hash}`)
-        .digest('hex')
+    ? crypto.createHmac('sha256', seedKey).update(`session:${username}:${hash}`).digest('hex')
     : crypto.randomBytes(32).toString('hex');
 
   return {
