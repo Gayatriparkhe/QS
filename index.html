@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QUANTUM SNIPPER — Smart Forex Automation &amp; VPS Hosting</title>
   <meta name="description" content="Experience automated Forex trading with flexible EA solutions, VPS hosting, and dedicated technical support. Choose direct EA ownership ($200) or 100% Free EA + VPS through our IB partnership." />
-  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" id="cmsFavicon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -47,15 +47,15 @@
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="Quantum Snipper Home">
         <span class="brand-mark" aria-hidden="true">
-          <img src="logo.svg" alt="" width="40" height="40" />
+          <img src="logo.svg" alt="" width="40" height="40" id="cmsLogoImg" />
         </span>
         <span class="brand-text">
-          <span class="brand-name">QUANTUM SNIPPER</span>
-          <span class="brand-sub">SMART FOREX AUTOMATION</span>
+          <span class="brand-name" data-cms="settings.brandName">QUANTUM SNIPPER</span>
+          <span class="brand-sub" data-cms="settings.brandSub">SMART FOREX AUTOMATION</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
         <a href="#home">Home</a>
         <a href="#about">About Us</a>
         <a href="#services">Services</a>
@@ -65,8 +65,8 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#service-premium" class="btn btn-sm btn-outline js-scroll-premium">Buy Premium EA</a>
-        <button type="button" class="btn btn-sm btn-emerald js-open-free-modal">Get Free EA</button>
+        <a href="#service-premium" class="btn btn-sm btn-outline js-scroll-premium" data-cms="settings.headerBuyText">Buy Premium EA</a>
+        <button type="button" class="btn btn-sm btn-emerald js-open-free-modal" data-cms="settings.headerFreeText">Get Free EA</button>
         <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span>
           <span></span>
@@ -78,6 +78,10 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav-inner">
+        <div class="mobile-nav-header">
+          <span class="mono-label">NAVIGATION MENU</span>
+          <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close navigation menu">✕</button>
+        </div>
         <a href="#home" class="mobile-link">Home</a>
         <a href="#about" class="mobile-link">About Us</a>
         <a href="#services" class="mobile-link">Services</a>
@@ -99,35 +103,35 @@
         <div class="hero-content">
           <div class="eyebrow-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>AUTOMATED FOREX INFRASTRUCTURE &amp; EA SOLUTIONS</span>
+            <span data-cms="hero.eyebrow">AUTOMATED FOREX INFRASTRUCTURE &amp; EA SOLUTIONS</span>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-cms="hero.title">
             QUANTUM SNIPPER
           </h1>
-          <p class="hero-tagline">
+          <p class="hero-tagline" data-cms="hero.tagline">
             SMART FOREX AUTOMATION. SIMPLIFIED TRADING.
           </p>
 
-          <p class="hero-desc">
+          <p class="hero-desc" data-cms="hero.description1">
             Experience automated Forex trading with flexible EA solutions, VPS hosting, and dedicated technical support.
           </p>
-          <p class="hero-desc hero-desc--muted">
+          <p class="hero-desc hero-desc--muted" data-cms="hero.description2">
             Choose between direct EA ownership or our free EA and VPS hosting solution through our IB partnership.
           </p>
 
           <div class="hero-cta-group">
             <a href="#service-premium" class="btn btn-lg btn-primary js-scroll-premium" id="heroBuyPremiumBtn">
-              <span>BUY PREMIUM EA</span>
-              <span class="btn-badge">$200</span>
+              <span data-cms="hero.buyButtonText">BUY PREMIUM EA</span>
+              <span class="btn-badge" data-cms="hero.buyButtonBadge">$200</span>
             </a>
             <button type="button" class="btn btn-lg btn-emerald js-open-free-modal" id="heroGetFreeBtn">
-              <span>GET FREE EA</span>
-              <span class="btn-badge btn-badge--dark">FREE + VPS</span>
+              <span data-cms="hero.freeButtonText">GET FREE EA</span>
+              <span class="btn-badge btn-badge--dark" data-cms="hero.freeButtonBadge">FREE + VPS</span>
             </button>
           </div>
 
-          <div class="hero-trust-row">
+          <div class="hero-trust-row" id="heroTrustRow">
             <div class="trust-item">
               <span class="trust-emoji" aria-hidden="true">💎</span>
               <span>Direct EA Ownership ($200)</span>
@@ -153,8 +157,8 @@
               <div class="console-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="console-title">QUANTUM SNIPPER // EA EXECUTION ENGINE</span>
-              <span class="status-chip"><span class="status-dot"></span>HOSTED READY</span>
+              <span class="console-title" data-cms="hero.consoleTitle">QUANTUM SNIPPER // EA EXECUTION ENGINE</span>
+              <span class="status-chip"><span class="status-dot"></span><span data-cms="hero.consoleStatus">HOSTED READY</span></span>
             </div>
 
             <div class="console-body">
@@ -164,15 +168,16 @@
                   src="hero-forex-gold.jpg"
                   alt="Quantum Snipper Forex Expert Advisor automation terminal surrounded by golden dollar coins"
                   class="hero-artwork-img"
+                  id="cmsHeroImage"
                 />
                 <div class="artwork-overlay-badge">
                   <span class="gold-dot" aria-hidden="true">$</span>
-                  <span>24/5 AUTOMATED EXECUTION</span>
+                  <span data-cms="hero.imageBadgeText">24/5 AUTOMATED EXECUTION</span>
                 </div>
               </div>
 
               <!-- Telemetry Pills Strip -->
-              <div class="telemetry-strip">
+              <div class="telemetry-strip" id="telemetryStrip">
                 <span class="telemetry-pill">⚡ 24/5 EA Execution</span>
                 <span class="telemetry-pill">🖥️ Hosted VPS Ready</span>
                 <span class="telemetry-pill">💰 $0 IB Software Fee</span>
@@ -200,8 +205,8 @@
               </div>
 
               <div class="console-footer-bar">
-                <span class="mono-dim">BROKER PARTNER: KIRA MARKETS IB</span>
-                <span class="mono-emerald">CONFIG &amp; ACTIVATION INCLUDED</span>
+                <span class="mono-dim">BROKER PARTNER: <span data-cms="settings.ibBrokerName">KIRA MARKETS IB</span></span>
+                <span class="mono-emerald" data-cms="hero.consoleFooterRight">CONFIG &amp; ACTIVATION INCLUDED</span>
               </div>
             </div>
           </div>
@@ -213,17 +218,17 @@
     <section id="about" class="section section--surface">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">WHO WE ARE</span>
-          <h2 class="section-title">ABOUT QUANTUM SNIPPER</h2>
-          <p class="section-subtitle">Empowering Traders Through Smart Forex Automation</p>
+          <span class="section-kicker" data-cms="about.kicker">WHO WE ARE</span>
+          <h2 class="section-title" data-cms="about.title">ABOUT QUANTUM SNIPPER</h2>
+          <p class="section-subtitle" data-cms="about.subtitle">Empowering Traders Through Smart Forex Automation</p>
         </div>
 
         <div class="about-layout">
           <div class="about-story card-glass">
-            <p class="lead-text">
+            <p class="lead-text" data-cms="about.leadText">
               Quantum Snipper is focused on providing accessible automated Forex trading solutions through Expert Advisor technology, VPS hosting, and technical assistance.
             </p>
-            <p class="body-text">
+            <p class="body-text" data-cms="about.bodyText">
               We offer flexible solutions for traders who want direct access to EA software as well as those who prefer a fully hosted trading setup through our Introducing Broker partnership.
             </p>
 
@@ -232,8 +237,8 @@
                 <div class="mv-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 </div>
-                <h3>Our Mission</h3>
-                <p>
+                <h3 data-cms="about.missionTitle">Our Mission</h3>
+                <p data-cms="about.missionText">
                   Our mission is to simplify automated Forex trading by providing convenient technology, hosting infrastructure, and reliable customer support.
                 </p>
               </div>
@@ -242,8 +247,8 @@
                 <div class="mv-icon mv-icon--emerald" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
-                <h3>Our Vision</h3>
-                <p>
+                <h3 data-cms="about.visionTitle">Our Vision</h3>
+                <p data-cms="about.visionText">
                   To build a trusted Forex technology platform where traders can access flexible automation solutions and technical assistance.
                 </p>
               </div>
@@ -256,13 +261,14 @@
                 src="vps-infrastructure.svg"
                 alt="Quantum Snipper dedicated VPS server hosting and golden EA infrastructure"
                 class="about-visual-img"
+                id="cmsAboutImage"
               />
             </div>
             <div class="provides-header">
-              <span class="mono-label">WHAT WE PROVIDE</span>
-              <h3>Complete Automation Ecosystem</h3>
+              <span class="mono-label" data-cms="about.providesKicker">WHAT WE PROVIDE</span>
+              <h3 data-cms="about.providesHeading">Complete Automation Ecosystem</h3>
             </div>
-            <ul class="provides-list">
+            <ul class="provides-list" id="providesList">
               <li>
                 <span class="emoji-badge" aria-hidden="true">🤖</span>
                 <span>Premium Forex Expert Advisors</span>
@@ -301,9 +307,9 @@
     <section id="services" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">OUR SERVICES</span>
-          <h2 class="section-title">CHOOSE YOUR AUTOMATION SETUP</h2>
-          <p class="section-subtitle">
+          <span class="section-kicker" data-cms="services.kicker">OUR SERVICES</span>
+          <h2 class="section-title" data-cms="services.title">CHOOSE YOUR AUTOMATION SETUP</h2>
+          <p class="section-subtitle" data-cms="services.subtitle">
             Flexible plans built for independent traders and IB-hosted accounts alike.
           </p>
         </div>
@@ -313,31 +319,32 @@
           <article id="service-premium" class="service-card service-card--premium">
             <div class="service-top">
               <div class="service-badge-row">
-                <span class="service-num">SERVICE 01</span>
-                <span class="tier-pill tier-pill--gold">DIRECT OWNERSHIP</span>
+                <span class="service-num" data-cms="services.premium.numLabel">SERVICE 01</span>
+                <span class="tier-pill tier-pill--gold" data-cms="services.premium.badge">DIRECT OWNERSHIP</span>
               </div>
               <div class="service-title-with-img">
                 <div>
-                  <h3 class="service-title">Premium EA – Direct Ownership</h3>
+                  <h3 class="service-title" data-cms="services.premium.title">Premium EA – Direct Ownership</h3>
                   <div class="price-block">
-                    <span class="price-label">One-Time Price:</span>
-                    <span class="price-value">$200</span>
+                    <span class="price-label" data-cms="services.premium.priceLabel">One-Time Price:</span>
+                    <span class="price-value" data-cms="services.premium.priceValue">$200</span>
                   </div>
                 </div>
                 <img
                   src="gold-ea-emblem.svg"
                   alt="Golden Dollar Coin Premium EA Emblem"
                   class="service-emblem-img"
+                  id="cmsPremiumImg"
                 />
               </div>
-              <p class="service-desc">
+              <p class="service-desc" data-cms="services.premium.description">
                 Get direct access to our Forex Expert Advisor and enjoy the flexibility of running it in your own trading environment.
               </p>
             </div>
 
             <div class="service-body">
               <h4 class="list-heading">Features:</h4>
-              <ul class="feature-list">
+              <ul class="feature-list" id="premiumFeaturesList">
                 <li>
                   <span class="emoji-badge emoji-badge--gold" aria-hidden="true">📦</span>
                   <span>Direct EA file delivery.</span>
@@ -366,45 +373,46 @@
             </div>
 
             <div class="service-footer">
-              <button type="button" class="btn btn-lg btn-primary btn-block js-open-premium-modal" id="serviceBuyPremiumBtn">
+              <button type="button" class="btn btn-lg btn-primary btn-block js-open-premium-modal" id="serviceBuyPremiumBtn" data-cms="services.premium.buttonText">
                 BUY PREMIUM EA — $200
               </button>
-              <p class="service-note">One-time software payment. No recurring EA license fee.</p>
+              <p class="service-note" data-cms="services.premium.note">One-time software payment. No recurring EA license fee.</p>
             </div>
           </article>
 
           <!-- SERVICE 02: FREE EA + FREE VPS HOSTING -->
           <article id="service-free" class="service-card service-card--free">
-            <div class="recommended-ribbon">MOST POPULAR // IB PARTNER SOLUTION</div>
+            <div class="recommended-ribbon" data-cms="services.free.ribbon">MOST POPULAR // IB PARTNER SOLUTION</div>
             <div class="service-top">
               <div class="service-badge-row">
-                <span class="service-num">SERVICE 02</span>
-                <span class="tier-pill tier-pill--emerald">IB PARTNERSHIP</span>
+                <span class="service-num" data-cms="services.free.numLabel">SERVICE 02</span>
+                <span class="tier-pill tier-pill--emerald" data-cms="services.free.badge">IB PARTNERSHIP</span>
               </div>
               <div class="service-title-with-img">
                 <div>
-                  <h3 class="service-title">Free EA + Free VPS Hosting</h3>
+                  <h3 class="service-title" data-cms="services.free.title">Free EA + Free VPS Hosting</h3>
                   <div class="price-block price-block--emerald">
-                    <span class="price-value">100% FREE EA + VPS</span>
+                    <span class="price-value" data-cms="services.free.priceValue">100% FREE EA + VPS</span>
                   </div>
                 </div>
                 <img
                   src="vps-infrastructure.svg"
                   alt="Free VPS Hosting Infrastructure"
                   class="service-emblem-img service-emblem-img--wide"
+                  id="cmsFreeImg"
                 />
               </div>
-              <p class="service-desc">
+              <p class="service-desc" data-cms="services.free.description">
                 Get our Forex Expert Advisor without any software purchase fee. Through our IB partnership, Quantum Snipper provides VPS hosting on our own server.
               </p>
-              <p class="service-highlight-note">
+              <p class="service-highlight-note" data-cms="services.free.highlightNote">
                 You do not need to purchase or rent a separate VPS.
               </p>
             </div>
 
             <div class="service-body">
               <h4 class="list-heading">Features:</h4>
-              <ul class="feature-list">
+              <ul class="feature-list" id="freeFeaturesList">
                 <li>
                   <span class="emoji-badge emoji-badge--emerald" aria-hidden="true">🎁</span>
                   <span>Free EA Access.</span>
@@ -436,8 +444,8 @@
               </ul>
 
               <div class="steps-box">
-                <h4 class="list-heading">How to Get Started:</h4>
-                <ol class="started-steps">
+                <h4 class="list-heading" data-cms="services.free.stepsHeading">How to Get Started:</h4>
+                <ol class="started-steps" id="freeStepsList">
                   <li><span>1</span>Open an account using our official IB referral link.</li>
                   <li><span>2</span>Complete broker verification.</li>
                   <li><span>3</span>Contact our team for activation.</li>
@@ -448,10 +456,10 @@
             </div>
 
             <div class="service-footer">
-              <button type="button" class="btn btn-lg btn-emerald btn-block js-open-free-modal" id="serviceGetFreeBtn">
+              <button type="button" class="btn btn-lg btn-emerald btn-block js-open-free-modal" id="serviceGetFreeBtn" data-cms="services.free.buttonText">
                 GET FREE EA
               </button>
-              <p class="service-note">Click to access our official IB broker registration link.</p>
+              <p class="service-note" data-cms="services.free.note">Click to access our official IB broker registration link.</p>
             </div>
           </article>
         </div>
@@ -462,12 +470,12 @@
     <section id="why-us" class="section section--surface">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">WHY CHOOSE US</span>
-          <h2 class="section-title">WHY CHOOSE QUANTUM SNIPPER?</h2>
-          <p class="section-subtitle">Your Trading Technology Partner</p>
+          <span class="section-kicker" data-cms="whyUs.kicker">WHY CHOOSE US</span>
+          <h2 class="section-title" data-cms="whyUs.title">WHY CHOOSE QUANTUM SNIPPER?</h2>
+          <p class="section-subtitle" data-cms="whyUs.subtitle">Your Trading Technology Partner</p>
         </div>
 
-        <div class="why-grid">
+        <div class="why-grid" id="whyGrid">
           <div class="why-card">
             <div class="why-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
@@ -523,9 +531,9 @@
     <section id="faq" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">ANSWERS &amp; CLARITY</span>
-          <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
-          <p class="section-subtitle">Everything you need to know about Quantum Snipper EA, VPS hosting, and IB activation.</p>
+          <span class="section-kicker" data-cms="faq.kicker">ANSWERS &amp; CLARITY</span>
+          <h2 class="section-title" data-cms="faq.title">FREQUENTLY ASKED QUESTIONS</h2>
+          <p class="section-subtitle" data-cms="faq.subtitle">Everything you need to know about Quantum Snipper EA, VPS hosting, and IB activation.</p>
         </div>
 
         <div class="faq-list" id="faqList">
@@ -636,36 +644,35 @@
     <section id="contact" class="section section--surface">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">SUPPORT &amp; ACTIVATION</span>
-          <h2 class="section-title">CONTACT QUANTUM SNIPPER</h2>
-          <p class="section-subtitle">We're Here to Support Your Trading Journey.</p>
+          <span class="section-kicker" data-cms="contact.kicker">SUPPORT &amp; ACTIVATION</span>
+          <h2 class="section-title" data-cms="contact.title">CONTACT QUANTUM SNIPPER</h2>
+          <p class="section-subtitle" data-cms="contact.subtitle">We're Here to Support Your Trading Journey.</p>
         </div>
 
         <div class="contact-grid">
           <!-- Contact Info Panel -->
           <div class="contact-info card-glass">
-            <p class="lead-text">
+            <p class="lead-text" data-cms="contact.leadText">
               Need assistance with EA installation, VPS hosting, account registration, or service activation?
             </p>
-            <p class="body-text">
+            <p class="body-text" data-cms="contact.bodyText">
               Our team is ready to help. For technical assistance or service enquiries, contact our support team through any channel below.
             </p>
 
             <div class="contact-cards">
-              <a href="mailto:quantumsniper@gmail.com" class="contact-method">
+              <a href="mailto:quantumsniper@gmail.com" class="contact-method" id="cmsEmailLink">
                 <span class="method-icon" aria-hidden="true">✉</span>
                 <div>
                   <span class="method-label">Email</span>
-                  <strong class="method-value">quantumsniper@gmail.com</strong>
+                  <strong class="method-value" data-cms="settings.supportEmail">quantumsniper@gmail.com</strong>
                 </div>
               </a>
 
-              <!-- Replace the WhatsApp link/text below with your official WhatsApp number (e.g. https://wa.me/1234567890) -->
-              <a href="#supportForm" class="contact-method">
+              <a href="#supportForm" class="contact-method" id="cmsWhatsappLink">
                 <span class="method-icon method-icon--emerald" aria-hidden="true">💬</span>
                 <div>
                   <span class="method-label">WhatsApp &amp; Telegram</span>
-                  <strong class="method-value">Direct Support Desk (Request via Form or Email)</strong>
+                  <strong class="method-value" data-cms="settings.whatsappLabel">Direct Support Desk (Request via Form or Email)</strong>
                 </div>
               </a>
 
@@ -673,13 +680,13 @@
                 <span class="method-icon" aria-hidden="true">🕒</span>
                 <div>
                   <span class="method-label">Support Hours</span>
-                  <strong class="method-value">Monday – Saturday, 09:00 – 20:00 (UTC)</strong>
+                  <strong class="method-value" data-cms="settings.supportHours">Monday – Saturday, 09:00 – 20:00 (UTC)</strong>
                 </div>
               </div>
             </div>
 
             <div class="contact-quick-actions">
-              <a href="mailto:quantumsniper@gmail.com?subject=Quantum%20Snipper%20Support%20Request" class="btn btn-primary">
+              <a href="mailto:quantumsniper@gmail.com?subject=Quantum%20Snipper%20Support%20Request" class="btn btn-primary" id="cmsContactEmailBtn">
                 CONTACT SUPPORT
               </a>
               <button type="button" class="btn btn-emerald js-open-free-modal">
@@ -690,8 +697,8 @@
 
           <!-- Interactive Support / Activation Form -->
           <div class="contact-form-card card-glass">
-            <h3>Send a Service or Activation Request</h3>
-            <p class="form-sub">Choose your service and send a direct inquiry to our support desk.</p>
+            <h3 data-cms="contact.formTitle">Send a Service or Activation Request</h3>
+            <p class="form-sub" data-cms="contact.formSub">Choose your service and send a direct inquiry to our support desk.</p>
 
             <form id="supportForm" novalidate>
               <div class="form-group">
@@ -725,7 +732,7 @@
                 <textarea id="clientMessage" name="message" rows="4" placeholder="Tell us how we can assist you (or paste your Kira Markets account ID for Free EA activation)..."></textarea>
               </div>
 
-              <button type="submit" class="btn btn-lg btn-primary btn-block">
+              <button type="submit" class="btn btn-lg btn-primary btn-block" data-cms="contact.submitButtonText">
                 CONTACT SUPPORT
               </button>
 
@@ -742,27 +749,28 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <strong class="brand-name">QUANTUM SNIPPER</strong>
-          <p>SMART FOREX AUTOMATION. SIMPLIFIED TRADING.</p>
+          <strong class="brand-name" data-cms="settings.brandName">QUANTUM SNIPPER</strong>
+          <p data-cms="hero.tagline">SMART FOREX AUTOMATION. SIMPLIFIED TRADING.</p>
         </div>
 
-        <div class="footer-links">
+        <div class="footer-links" id="footerLinks">
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
           <a href="#services">Services</a>
           <a href="#why-us">Why Choose Us</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
+          <a href="/admin">Admin Login</a>
         </div>
       </div>
 
       <div class="risk-disclosure">
-        <strong>Risk Disclaimer:</strong> Trading foreign exchange (Forex) carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. Quantum Snipper provides Expert Advisor software, VPS hosting, and technical setup assistance only, and does not guarantee profits.
+        <strong>Risk Disclaimer:</strong> <span data-cms="settings.riskDisclaimer">Trading foreign exchange (Forex) carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. Quantum Snipper provides Expert Advisor software, VPS hosting, and technical setup assistance only, and does not guarantee profits.</span>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="currentYear"></span> Quantum Snipper. All rights reserved.</span>
-        <span>Support: <a href="mailto:quantumsniper@gmail.com">quantumsniper@gmail.com</a></span>
+        <span>&copy; <span id="currentYear"></span> <span data-cms="settings.copyrightText">Quantum Snipper. All rights reserved.</span></span>
+        <span>Support: <a href="mailto:quantumsniper@gmail.com" id="cmsFooterEmail" data-cms="settings.supportEmail">quantumsniper@gmail.com</a></span>
       </div>
     </div>
   </footer>
@@ -818,9 +826,9 @@
 
       <div class="modal-header">
         <span class="tier-pill tier-pill--gold">SERVICE 01 // DIRECT OWNERSHIP</span>
-        <h3 id="premiumModalTitle">Premium EA – Direct Ownership</h3>
-        <div class="modal-price">One-Time Price: <span>$200</span></div>
-        <p>
+        <h3 id="premiumModalTitle" data-cms="services.premium.title">Premium EA – Direct Ownership</h3>
+        <div class="modal-price"><span data-cms="services.premium.priceLabel">One-Time Price:</span> <span class="modal-price-val" data-cms="services.premium.priceValue">$200</span></div>
+        <p data-cms="services.premium.description">
           Get direct EA file delivery and run it on your own compatible VPS or optionally request hosting on our server, backed by full installation guidance and technical support.
         </p>
       </div>
@@ -834,9 +842,9 @@
 
       <div class="modal-actions">
         <button type="button" class="btn btn-lg btn-primary btn-block" id="proceedPremiumOrderBtn">
-          PROCEED TO PURCHASE / REQUEST INVOICE ($200)
+          PROCEED TO PURCHASE / REQUEST INVOICE
         </button>
-        <a href="mailto:quantumsniper@gmail.com?subject=Buy%20Premium%20EA%20(%24200)%20-%20Direct%20Ownership&body=Hello%20Quantum%20Snipper%20Team%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Premium%20EA%20(%24200%20One-Time).%20Please%20share%20payment%20details%20and%20delivery%20instructions." class="btn btn-outline btn-block">
+        <a href="mailto:quantumsniper@gmail.com?subject=Buy%20Premium%20EA%20(%24200)%20-%20Direct%20Ownership&body=Hello%20Quantum%20Snipper%20Team%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Premium%20EA%20(%24200%20One-Time).%20Please%20share%20payment%20details%20and%20delivery%20instructions." class="btn btn-outline btn-block" id="cmsModalEmailBtn">
           EMAIL SUPPORT DIRECTLY (quantumsniper@gmail.com)
         </a>
       </div>

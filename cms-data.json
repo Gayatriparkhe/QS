@@ -1,0 +1,307 @@
+{
+  "settings": {
+    "siteTitle": "QUANTUM SNIPPER — Smart Forex Automation & VPS Hosting",
+    "metaDescription": "Experience automated Forex trading with flexible EA solutions, VPS hosting, and dedicated technical support. Choose direct EA ownership ($200) or 100% Free EA + VPS through our IB partnership.",
+    "brandName": "QUANTUM SNIPPER",
+    "brandSub": "SMART FOREX AUTOMATION",
+    "logoUrl": "logo.svg",
+    "faviconUrl": "logo.svg",
+    "ibBrokerName": "KIRA MARKETS IB",
+    "ibBrokerUrl": "https://login.kiramarkets.com/links/go/149",
+    "supportEmail": "quantumsniper@gmail.com",
+    "whatsappLabel": "Direct Support Desk (Request via Form or Email)",
+    "whatsappUrl": "#supportForm",
+    "telegramUrl": "",
+    "supportHours": "Monday – Saturday, 09:00 – 20:00 (UTC)",
+    "riskDisclaimer": "Trading foreign exchange (Forex) carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. Quantum Snipper provides Expert Advisor software, VPS hosting, and technical setup assistance only, and does not guarantee profits.",
+    "copyrightText": "Quantum Snipper. All rights reserved.",
+    "headerBuyText": "Buy Premium EA",
+    "headerFreeText": "Get Free EA"
+  },
+  "hero": {
+    "eyebrow": "AUTOMATED FOREX INFRASTRUCTURE & EA SOLUTIONS",
+    "title": "QUANTUM SNIPPER",
+    "tagline": "SMART FOREX AUTOMATION. SIMPLIFIED TRADING.",
+    "description1": "Experience automated Forex trading with flexible EA solutions, VPS hosting, and dedicated technical support.",
+    "description2": "Choose between direct EA ownership or our free EA and VPS hosting solution through our IB partnership.",
+    "buyButtonText": "BUY PREMIUM EA",
+    "buyButtonBadge": "$200",
+    "freeButtonText": "GET FREE EA",
+    "freeButtonBadge": "FREE + VPS",
+    "consoleTitle": "QUANTUM SNIPPER // EA EXECUTION ENGINE",
+    "consoleStatus": "HOSTED READY",
+    "heroImageUrl": "hero-forex-gold.jpg",
+    "imageBadgeText": "24/5 AUTOMATED EXECUTION",
+    "consoleFooterRight": "CONFIG & ACTIVATION INCLUDED",
+    "telemetryPills": [
+      "⚡ 24/5 EA Execution",
+      "🖥️ Hosted VPS Ready",
+      "💰 $0 IB Software Fee"
+    ],
+    "trustItems": [
+      {
+        "emoji": "💎",
+        "text": "Direct EA Ownership ($200)"
+      },
+      {
+        "emoji": "🖥️",
+        "text": "Free VPS via IB Partnership"
+      },
+      {
+        "emoji": "🛡️",
+        "text": "Guided Setup & Support"
+      }
+    ]
+  },
+  "about": {
+    "kicker": "WHO WE ARE",
+    "title": "ABOUT QUANTUM SNIPPER",
+    "subtitle": "Empowering Traders Through Smart Forex Automation",
+    "leadText": "Quantum Snipper is focused on providing accessible automated Forex trading solutions through Expert Advisor technology, VPS hosting, and technical assistance.",
+    "bodyText": "We offer flexible solutions for traders who want direct access to EA software as well as those who prefer a fully hosted trading setup through our Introducing Broker partnership.",
+    "missionTitle": "Our Mission",
+    "missionText": "Our mission is to simplify automated Forex trading by providing convenient technology, hosting infrastructure, and reliable customer support.",
+    "visionTitle": "Our Vision",
+    "visionText": "To build a trusted Forex technology platform where traders can access flexible automation solutions and technical assistance.",
+    "visualImageUrl": "vps-infrastructure.svg",
+    "providesKicker": "WHAT WE PROVIDE",
+    "providesHeading": "Complete Automation Ecosystem",
+    "providesItems": [
+      {
+        "emoji": "🤖",
+        "text": "Premium Forex Expert Advisors"
+      },
+      {
+        "emoji": "📁",
+        "text": "Direct EA File Access"
+      },
+      {
+        "emoji": "🤝",
+        "text": "Free EA Access through IB Partnership"
+      },
+      {
+        "emoji": "🖥️",
+        "text": "VPS Hosting Solutions"
+      },
+      {
+        "emoji": "⚙️",
+        "text": "EA Installation and Configuration"
+      },
+      {
+        "emoji": "🛠️",
+        "text": "Technical Support"
+      },
+      {
+        "emoji": "🌐",
+        "text": "Forex Trading Community"
+      }
+    ]
+  },
+  "services": {
+    "kicker": "OUR SERVICES",
+    "title": "CHOOSE YOUR AUTOMATION SETUP",
+    "subtitle": "Flexible plans built for independent traders and IB-hosted accounts alike.",
+    "premium": {
+      "numLabel": "SERVICE 01",
+      "badge": "DIRECT OWNERSHIP",
+      "title": "Premium EA – Direct Ownership",
+      "priceLabel": "One-Time Price:",
+      "priceValue": "$200",
+      "imageUrl": "gold-ea-emblem.svg",
+      "description": "Get direct access to our Forex Expert Advisor and enjoy the flexibility of running it in your own trading environment.",
+      "features": [
+        {
+          "emoji": "📦",
+          "text": "Direct EA file delivery."
+        },
+        {
+          "emoji": "📊",
+          "text": "Supported trading platform compatibility."
+        },
+        {
+          "emoji": "💻",
+          "text": "Install on your own VPS."
+        },
+        {
+          "emoji": "☁️",
+          "text": "Optional hosting on our server."
+        },
+        {
+          "emoji": "🧭",
+          "text": "Installation guidance."
+        },
+        {
+          "emoji": "🛡️",
+          "text": "Technical assistance."
+        }
+      ],
+      "buttonText": "BUY PREMIUM EA — $200",
+      "note": "One-time software payment. No recurring EA license fee."
+    },
+    "free": {
+      "ribbon": "MOST POPULAR // IB PARTNER SOLUTION",
+      "numLabel": "SERVICE 02",
+      "badge": "IB PARTNERSHIP",
+      "title": "Free EA + Free VPS Hosting",
+      "priceValue": "100% FREE EA + VPS",
+      "imageUrl": "vps-infrastructure.svg",
+      "description": "Get our Forex Expert Advisor without any software purchase fee. Through our IB partnership, Quantum Snipper provides VPS hosting on our own server.",
+      "highlightNote": "You do not need to purchase or rent a separate VPS.",
+      "features": [
+        {
+          "emoji": "🎁",
+          "text": "Free EA Access."
+        },
+        {
+          "emoji": "🚀",
+          "text": "Free VPS Hosting Provided by Quantum Snipper."
+        },
+        {
+          "emoji": "💰",
+          "text": "No Separate VPS Rental Cost."
+        },
+        {
+          "emoji": "⚙️",
+          "text": "EA Installation and Configuration."
+        },
+        {
+          "emoji": "⚡",
+          "text": "Automated EA Hosting on Our Server."
+        },
+        {
+          "emoji": "🎧",
+          "text": "Technical Support."
+        },
+        {
+          "emoji": "👥",
+          "text": "Forex Trading Community Access."
+        }
+      ],
+      "stepsHeading": "How to Get Started:",
+      "steps": [
+        "Open an account using our official IB referral link.",
+        "Complete broker verification.",
+        "Contact our team for activation.",
+        "We configure your EA on our VPS.",
+        "Start your automated trading setup."
+      ],
+      "buttonText": "GET FREE EA",
+      "note": "Click to access our official IB broker registration link."
+    }
+  },
+  "whyUs": {
+    "kicker": "WHY CHOOSE US",
+    "title": "WHY CHOOSE QUANTUM SNIPPER?",
+    "subtitle": "Your Trading Technology Partner",
+    "cards": [
+      {
+        "emoji": "🔀",
+        "accent": "cyan",
+        "title": "Flexible EA Solutions",
+        "description": "Choose direct EA ownership or free EA access through our IB partnership."
+      },
+      {
+        "emoji": "🖥️",
+        "accent": "emerald",
+        "title": "VPS Hosting Provided",
+        "description": "Eligible free EA users receive VPS hosting on our server without needing their own VPS."
+      },
+      {
+        "emoji": "🛠️",
+        "accent": "cyan",
+        "title": "Easy Installation",
+        "description": "Get assistance with EA installation, configuration, and activation."
+      },
+      {
+        "emoji": "💬",
+        "accent": "emerald",
+        "title": "Dedicated Technical Support",
+        "description": "Our support team helps with technical and setup-related questions."
+      },
+      {
+        "emoji": "👥",
+        "accent": "cyan",
+        "title": "Forex Trading Community",
+        "description": "Connect with other traders and stay updated through our community."
+      },
+      {
+        "emoji": "🛡️",
+        "accent": "emerald",
+        "title": "Transparent Services",
+        "description": "Clear service options, straightforward pricing, and transparent eligibility conditions."
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "ANSWERS & CLARITY",
+    "title": "FREQUENTLY ASKED QUESTIONS",
+    "subtitle": "Everything you need to know about Quantum Snipper EA, VPS hosting, and IB activation.",
+    "items": [
+      {
+        "question": "1. What is Quantum Snipper?",
+        "answer": "Quantum Snipper provides automated Forex EA solutions, VPS hosting, and technical assistance."
+      },
+      {
+        "question": "2. What is a Forex EA?",
+        "answer": "A Forex Expert Advisor is software designed to automate trading operations based on predefined strategies and rules."
+      },
+      {
+        "question": "3. How much does the Premium EA cost?",
+        "answer": "Our Premium EA is available for a one-time payment of $200."
+      },
+      {
+        "question": "4. Can I use the EA on my own VPS?",
+        "answer": "Yes. Premium EA users can install the EA on their own compatible VPS."
+      },
+      {
+        "question": "5. Is VPS hosting free?",
+        "answer": "Yes. Eligible users under our IB partnership receive VPS hosting from Quantum Snipper without a separate VPS rental fee."
+      },
+      {
+        "question": "6. Do I need to buy my own VPS for the Free EA service?",
+        "answer": "No. We provide VPS hosting on our server."
+      },
+      {
+        "question": "7. What is an IB partnership?",
+        "answer": "IB stands for Introducing Broker. Your account is registered through our broker referral arrangement and is subject to broker terms."
+      },
+      {
+        "question": "8. Does the EA guarantee profits?",
+        "answer": "No. Trading involves risk and there is no guarantee of profits."
+      },
+      {
+        "question": "9. How do I activate my Free EA?",
+        "answer": "Open an eligible account through our official IB link and contact our team for activation."
+      },
+      {
+        "question": "10. How can I contact support?",
+        "answer": "Use our Contact Us page, WhatsApp or official Telegram channel."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "SUPPORT & ACTIVATION",
+    "title": "CONTACT QUANTUM SNIPPER",
+    "subtitle": "We're Here to Support Your Trading Journey.",
+    "leadText": "Need assistance with EA installation, VPS hosting, account registration, or service activation?",
+    "bodyText": "Our team is ready to help. For technical assistance or service enquiries, contact our support team through any channel below.",
+    "formTitle": "Send a Service or Activation Request",
+    "formSub": "Choose your service and send a direct inquiry to our support desk.",
+    "submitButtonText": "CONTACT SUPPORT"
+  },
+  "pages": [
+    {
+      "id": "setup-guide",
+      "slug": "setup-guide",
+      "title": "EA & VPS Setup Guide",
+      "navLabel": "Setup Guide",
+      "showInNavbar": true,
+      "published": true,
+      "subtitle": "Step-by-step onboarding for Premium EA ($200) and Free EA + Free VPS clients.",
+      "imageUrl": "vps-infrastructure.svg",
+      "content": "### Getting Started with Quantum Snipper\nWhether you purchased the Direct Ownership Premium EA ($200) or registered under our official IB partnership for 100% Free EA + VPS Hosting, setup takes just a few minutes.\n\n### Option A: Free EA + Free VPS Setup\n1. Register your broker account using our official IB link.\n2. Complete KYC verification inside your Kira Markets client portal.\n3. Send your account ID via our Contact Support form or email.\n4. Our technical team deploys your EA onto our dedicated 24/5 VPS server.\n\n### Option B: Premium EA ($200) Direct Ownership\n1. Request an invoice or purchase directly through support.\n2. Receive the EA files and installation guide immediately upon confirmation.\n3. Attach the EA to your trading platform on your own VPS (or request optional server hosting).",
+      "ctaText": "OPEN BROKER ACCOUNT (FREE EA + VPS)",
+      "ctaUrl": "https://login.kiramarkets.com/links/go/149"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Snipper CMS — Admin Panel</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/logo.svg" alt="" width="44" height="44" />
+        <div>
+          <h1>QUANTUM SNIPPER</h1>
+          <span>CMS ADMIN CONTROL PANEL</span>
+        </div>
+      </div>
+
+      <p class="login-desc">Sign in to manage website content, images, services, FAQs, custom pages, and client inquiries.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Admin ID / Username</label>
+          <input type="text" id="loginUsername" autocomplete="username" placeholder="Enter admin ID" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter admin password" required />
+        </div>
+        <div id="loginError" class="error-banner" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In to Admin Panel</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/">← Back to Live Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboardView" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.svg" alt="" width="36" height="36" />
+        <div>
+          <strong>QUANTUM CMS</strong>
+          <span id="loggedUserLabel">admin</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="CMS Sections">
+        <button type="button" class="nav-tab is-active" data-tab="settings">🌐 Brand &amp; Settings</button>
+        <button type="button" class="nav-tab" data-tab="hero">🏠 Hero Section</button>
+        <button type="button" class="nav-tab" data-tab="about">ℹ️ About Us</button>
+        <button type="button" class="nav-tab" data-tab="services">💎 Services &amp; Pricing</button>
+        <button type="button" class="nav-tab" data-tab="whyUs">⭐ Why Choose Us</button>
+        <button type="button" class="nav-tab" data-tab="faq">❓ FAQ Manager</button>
+        <button type="button" class="nav-tab" data-tab="contact">📞 Contact Section</button>
+        <button type="button" class="nav-tab" data-tab="pages">📄 Custom Pages</button>
+        <button type="button" class="nav-tab" data-tab="media">🖼️ Media Library</button>
+        <button type="button" class="nav-tab" data-tab="submissions">📩 Client Inquiries <span id="newLeadsBadge" class="badge-count" hidden>0</span></button>
+        <button type="button" class="nav-tab" data-tab="security">🔐 Admin Password</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">👁️ View Live Site ↗</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger-outline btn-block">🚪 Log Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar">
+        <div>
+          <h2 id="panelTitle">Brand &amp; Global Settings</h2>
+          <p id="saveStatus" class="save-status">All changes synced with server</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="reloadBtn" class="btn btn-outline">↻ Discard Unsaved</button>
+          <button type="button" id="saveAllBtn" class="btn btn-emerald">💾 Save &amp; Publish Changes</button>
+        </div>
+      </header>
+
+      <div class="panel-content" id="panelContent">
+        <!-- Dynamic form sections injected/rendered by admin.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- MEDIA PICKER MODAL -->
+  <div id="mediaPickerModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Choose or Upload Image</h3>
+        <button type="button" class="modal-close" id="closePickerBtn">&times;</button>
+      </div>
+      <div class="picker-upload-bar">
+        <label class="btn btn-primary upload-btn">
+          ⬆️ Upload New Image
+          <input type="file" id="pickerFileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden />
+        </label>
+        <span class="hint-text">Supports PNG, JPG, WEBP, SVG (max 8 MB)</span>
+      </div>
+      <div id="pickerGrid" class="media-grid"></div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="toast" hidden></div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

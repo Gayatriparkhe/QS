@@ -1,0 +1,12 @@
+{
+  "name": "quantum-snipper-cms",
+  "version": "1.0.0",
+  "description": "Dynamic CMS website and Admin Panel for Quantum Snipper",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

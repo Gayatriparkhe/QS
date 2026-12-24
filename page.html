@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Snipper — Page</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" id="cmsFavicon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .custom-page-main { padding: 72px 0 96px; min-height: 75vh; }
+    .custom-page-card { max-width: 900px; margin: 0 auto; }
+    .custom-page-banner { width: 100%; max-height: 340px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(0,229,255,0.28); margin-bottom: 26px; display: block; }
+    .custom-page-body h3 { font-size: 1.35rem; color: var(--cyan); margin: 26px 0 10px; }
+    .custom-page-body p { color: var(--text-secondary); margin-bottom: 14px; font-size: 1.02rem; }
+    .custom-page-body ul, .custom-page-body ol { margin: 0 0 18px 20px; display: grid; gap: 8px; color: var(--text-secondary); }
+    .custom-page-body ul { list-style: disc; }
+    .custom-page-body ol { list-style: decimal; }
+    .custom-page-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-orb--cyan"></div>
+    <div class="glow-orb glow-orb--emerald"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><img src="/logo.svg" alt="" width="40" height="40" id="pageLogoImg" /></span>
+        <span class="brand-text">
+          <span class="brand-name" id="pageBrandName">QUANTUM SNIPPER</span>
+          <span class="brand-sub" id="pageBrandSub">SMART FOREX AUTOMATION</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="pageNav">
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/#services">Services</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/" class="btn btn-sm btn-outline">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="custom-page-main">
+    <div class="container">
+      <article class="card-glass custom-page-card" id="pageArticle">
+        <span class="section-kicker">QUANTUM SNIPPER // PAGE</span>
+        <h1 class="section-title" id="pageTitle">Loading page...</h1>
+        <p class="section-subtitle" id="pageSubtitle" style="margin-bottom:24px;"></p>
+        <img id="pageBanner" class="custom-page-banner" alt="" hidden />
+        <div class="custom-page-body" id="pageBody"></div>
+        <div class="custom-page-cta" id="pageCtaWrap"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="pageYear"></span> <span id="pageCopyright">Quantum Snipper. All rights reserved.</span></span>
+        <span><a href="/">Home</a> &nbsp;|&nbsp; <a href="/admin">Admin Login</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('pageYear').textContent = new Date().getFullYear();
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderMarkdownLite(text) {
+        const lines = String(text || '').split(/\r?\n/);
+        let html = '';
+        let listType = null;
+
+        function closeList() {
+          if (listType) {
+            html += `</${listType}>`;
+            listType = null;
+          }
+        }
+
+        lines.forEach((raw) => {
+          const line = raw.trim();
+          if (!line) {
+            closeList();
+            return;
+          }
+          if (line.startsWith('### ')) {
+            closeList();
+            html += `<h3>${esc(line.slice(4))}</h3>`;
+          } else if (line.startsWith('- ') || line.startsWith('* ')) {
+            if (listType !== 'ul') {
+              closeList();
+              listType = 'ul';
+              html += '<ul>';
+            }
+            html += `<li>${esc(line.slice(2))}</li>`;
+          } else if (/^\d+\.\s+/.test(line)) {
+            if (listType !== 'ol') {
+              closeList();
+              listType = 'ol';
+              html += '<ol>';
+            }
+            html += `<li>${esc(line.replace(/^\d+\.\s+/, ''))}</li>`;
+          } else {
+            closeList();
+            html += `<p>${esc(line)}</p>`;
+          }
+        });
+        closeList();
+        return html;
+      }
+
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      const slug = decodeURIComponent(pathParts[pathParts.length - 1] || new URLSearchParams(window.location.search).get('slug') || '');
+
+      fetch('/api/content', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          const s = data.settings || {};
+          if (s.brandName) document.getElementById('pageBrandName').textContent = s.brandName;
+          if (s.brandSub) document.getElementById('pageBrandSub').textContent = s.brandSub;
+          if (s.logoUrl) document.getElementById('pageLogoImg').src = '/' + s.logoUrl.replace(/^\/+/, '');
+          if (s.copyrightText) document.getElementById('pageCopyright').textContent = s.copyrightText;
+
+          const nav = document.getElementById('pageNav');
+          const pages = Array.isArray(data.pages) ? data.pages : [];
+          pages.filter((p) => p.showInNavbar).forEach((p) => {
+            const a = document.createElement('a');
+            a.href = `/page/${encodeURIComponent(p.slug)}`;
+            a.textContent = p.navLabel || p.title;
+            if (p.slug === slug) a.className = 'is-active';
+            nav.appendChild(a);
+          });
+
+          const page = pages.find((p) => p.slug === slug);
+          if (!page) {
+            document.title = 'Page Not Found — ' + (s.brandName || 'Quantum Snipper');
+            document.getElementById('pageTitle').textContent = 'Page Not Found';
+            document.getElementById('pageSubtitle').textContent = 'This page may have been unpublished or moved.';
+            document.getElementById('pageCtaWrap').innerHTML = '<a href="/" class="btn btn-primary">Return to Homepage</a>';
+            return;
+          }
+
+          document.title = `${page.title} — ${s.brandName || 'Quantum Snipper'}`;
+          document.getElementById('pageTitle').textContent = page.title;
+          document.getElementById('pageSubtitle').textContent = page.subtitle || '';
+
+          if (page.imageUrl) {
+            const banner = document.getElementById('pageBanner');
+            banner.src = '/' + page.imageUrl.replace(/^\/+/, '');
+            banner.alt = page.title;
+            banner.hidden = false;
+          }
+
+          document.getElementById('pageBody').innerHTML = renderMarkdownLite(page.content);
+
+          const ctaWrap = document.getElementById('pageCtaWrap');
+          if (page.ctaText && page.ctaUrl) {
+            const isExt = /^https?:\/\//i.test(page.ctaUrl);
+            ctaWrap.innerHTML = `<a href="${esc(page.ctaUrl)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-lg btn-emerald">${esc(page.ctaText)}</a><a href="/" class="btn btn-lg btn-outline">Back to Home</a>`;
+          } else {
+            ctaWrap.innerHTML = '<a href="/" class="btn btn-outline">← Back to Homepage</a>';
+          }
+        })
+        .catch(() => {
+          document.getElementById('pageTitle').textContent = 'Unable to load page';
+        });
+    })();
+  </script>
+</body>
+</html>
