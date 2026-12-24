@@ -10,6 +10,7 @@
   let activeTab = 'settings';
   let isDirty = false;
   let pickerCallback = null;
+  let storageMode = 'local';
 
   const loginView = document.getElementById('loginView');
   const dashboardView = document.getElementById('dashboardView');
@@ -60,9 +61,16 @@
     saveStatus.className = 'save-status is-dirty';
   }
 
-  function markClean(text = 'All changes saved & live on website') {
+  function markClean(text) {
     isDirty = false;
-    saveStatus.textContent = text;
+    if (storageMode === 'ephemeral') {
+      saveStatus.textContent =
+        text || '⚠️ Temporary Vercel storage — connect Upstash Redis in Vercel Storage for permanent saves';
+      saveStatus.className = 'save-status is-dirty';
+      return;
+    }
+    saveStatus.textContent =
+      text || (storageMode === 'redis' ? 'All changes synced with Cloud Redis' : 'All changes saved & live on website');
     saveStatus.className = 'save-status';
   }
 
@@ -93,6 +101,7 @@
   async function checkSession() {
     try {
       const me = await api('/api/admin/me');
+      storageMode = me.storageMode || 'local';
       loggedUserLabel.textContent = me.username;
       loginView.hidden = true;
       dashboardView.hidden = false;
@@ -114,6 +123,7 @@
         body: JSON.stringify({ username, password }),
       });
       loggedUserLabel.textContent = res.username;
+      storageMode = res.storageMode || 'local';
       loginView.hidden = true;
       dashboardView.hidden = false;
       await loadAllAdminData();
@@ -624,6 +634,7 @@
             }),
           });
           loggedUserLabel.textContent = res.username;
+      storageMode = res.storageMode || 'local';
           e.target.reset();
           document.getElementById('secNewUser').value = res.username;
           showToast('Admin credentials updated!');
